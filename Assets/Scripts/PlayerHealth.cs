@@ -1,14 +1,17 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI; // Para o Slider
+using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Vida")]
     [SerializeField] private int maxHealth = 100;
-    [SerializeField] private Slider healthSlider; // arraste seu Slider da UI
+    [SerializeField] private Slider healthSlider;
 
     private int currentHealth;
+
+    public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
 
     private void Start()
     {
@@ -28,20 +31,29 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    public void Heal(int amount)
+    {
+        if (amount <= 0) return;
+
+        currentHealth += amount;
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        UpdateUI();
+    }
+
     private void UpdateUI()
     {
         if (healthSlider != null)
-        {
             healthSlider.value = (float)currentHealth / maxHealth;
-        }
     }
 
     private void Die()
     {
+        if (RunTimer.Instance != null)
+            RunTimer.Instance.StopAndStoreTime(false);
+
         if (ScoreManager.Instance != null)
             ScoreManager.Instance.SaveScore();
 
-        // carrega a cena de GameOver
         SceneManager.LoadScene("GameOver");
     }
 }

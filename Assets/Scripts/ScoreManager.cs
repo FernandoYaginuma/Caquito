@@ -41,7 +41,7 @@ public class ScoreManager : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (scene.name == nomeDaCenaDeJogo)
         {
@@ -63,12 +63,25 @@ public class ScoreManager : MonoBehaviour
     private void FindUIElements()
     {
         GameObject scoreTextObject = GameObject.FindWithTag("ScoreText");
-        scoreText = (scoreTextObject != null) ? scoreTextObject.GetComponent<TextMeshProUGUI>() : null;
+        scoreText = (scoreTextObject != null)
+            ? scoreTextObject.GetComponent<TextMeshProUGUI>()
+            : null;
 
         GameObject objetivoTextObject = GameObject.FindWithTag("ObjetivoText");
-        objetivoText = (objetivoTextObject != null) ? objetivoTextObject.GetComponent<TextMeshProUGUI>() : null;
+        objetivoText = (objetivoTextObject != null)
+            ? objetivoTextObject.GetComponent<TextMeshProUGUI>()
+            : null;
 
         UpdateUI();
+    }
+
+    private void UpdateUI()
+    {
+        if (scoreText != null)
+            scoreText.text = $"Pontos: {score}";
+
+        if (objetivoText != null)
+            objetivoText.text = $"Objetivo: {pontosParaVencer} pontos";
     }
 
     public void AddPoints(int amount)
@@ -82,13 +95,6 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
-    private void UpdateUI()
-    {
-        if (scoreText != null)
-            scoreText.text = "" + score;
-
-    }
-
     public void SaveScore()
     {
         PlayerPrefs.SetInt("FinalScore", score);
@@ -98,6 +104,10 @@ public class ScoreManager : MonoBehaviour
     private void VencerOJogo()
     {
         Debug.Log("VITÓRIA! Pontuação atingida.");
+
+        if (RunTimer.Instance != null)
+            RunTimer.Instance.StopAndStoreTime(true);
+
         SaveScore();
         SceneManager.LoadScene(nomeDaCenaDeVitoria);
     }

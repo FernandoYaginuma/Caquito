@@ -285,6 +285,13 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 4294967295
+  canClimbWalls: 1
+  climbSpeed: 3
+  wallCheckDistance: 0.5
+  climbPlayerHeightOffset: 1
+  climbableLayer:
+    serializedVersion: 2
+    m_Bits: 64
   deathDelay: 2
   pointPrefab: {fileID: 7311517481576399657, guid: bf6bf12659e96f643bb47a8e9d8481e1, type: 3}
 --- !u!95 &-3849306796483778642
@@ -326,7 +333,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 2.7190511, y: 4.945283, z: 0.92849857}
   m_Center: {x: -0.015205968, y: 2.6026042, z: -0.035751034}
@@ -355,7 +362,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 80
   m_CollisionDetection: 0
 --- !u!1 &3695546625155007567
 GameObject:
